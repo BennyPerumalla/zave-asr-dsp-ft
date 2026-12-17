@@ -15,7 +15,6 @@ from transformers import (
     WhisperForConditionalGeneration,
     WhisperProcessor,
 )
-from transformers.models.whisper.english_normalizer import EnglishTextNormalizer
 
 from src.dataset import SAMPLE_RATE, build_eval_splits, load_fleurs_en_in, load_noise_pools, mix_at_snr
 from src.dsp import SpeechFrontEndDSP
@@ -116,7 +115,7 @@ def main():
     model.generation_config.suppress_tokens = []
     model.generation_config.forced_decoder_ids = None
 
-    normalizer = EnglishTextNormalizer()
+    normalizer = processor.tokenizer.normalize
     dsp = SpeechFrontEndDSP() if args.mode == "dsp" else None
 
     splits = load_fleurs_en_in()

@@ -5,13 +5,12 @@ import numpy as np
 import torch
 from tqdm import tqdm
 from transformers import WhisperForConditionalGeneration, WhisperProcessor
-from transformers.models.whisper.english_normalizer import EnglishTextNormalizer
 
 from src.dataset import build_eval_splits, load_fleurs_en_in, load_noise_pools
 from src.dsp import SpeechFrontEndDSP
 
 
-def compute_detailed_metrics(refs: list[str], hyps: list[str], normalizer: EnglishTextNormalizer) -> dict:
+def compute_detailed_metrics(refs: list[str], hyps: list[str], normalizer) -> dict:
     norm_refs = [normalizer(r) for r in refs]
     norm_hyps = [normalizer(h) for h in hyps]
 
@@ -71,7 +70,7 @@ def main():
 
     processor = WhisperProcessor.from_pretrained(model_id)
     model = WhisperForConditionalGeneration.from_pretrained(model_id).to(device).eval()
-    normalizer = EnglishTextNormalizer()
+    normalizer = processor.tokenizer.normalize
     dsp = SpeechFrontEndDSP()
 
     fleurs = load_fleurs_en_in()
