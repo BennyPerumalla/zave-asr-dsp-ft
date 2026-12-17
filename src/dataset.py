@@ -5,12 +5,22 @@ SAMPLE_RATE = 16000
 
 
 def load_fleurs_en_in():
-    ds = load_dataset(
-        "google/fleurs",
-        data_dir="en_in",
-        revision="refs/convert/parquet",
-    )
-    return ds.cast_column("audio", Audio(sampling_rate=SAMPLE_RATE))
+    """Loads AI4Bharat Svarah (Indian English) and returns train/validation/test splits."""
+    ds = load_dataset("ai4bharat/Svarah", split="test")
+    ds = ds.cast_column("audio_filepath", Audio(sampling_rate=SAMPLE_RATE))
+
+    # Normalize column names to match the rest of the pipeline
+    ds = ds.rename_column("audio_filepath", "audio")
+    ds = ds.rename_column("text", "transcription")
+
+    # Deterministic 80% train / 10% validation / 10% test split
+    split_1 = ds.train_test_split(test_size=0.2, seed=42)
+    split_2 = split_1["test"].train_test_split(test_size=0.5, seed=42)
+    return {
+        "train": split_1["train"],
+        "validation": split_2["train"],
+        "test": split_2["test"],
+    }
 
 
 def load_noise_pools():
@@ -66,7 +76,6 @@ def build_eval_splits(test_ds, test_noise_pool: list[np.ndarray], seed: int = 42
         splits["clean"].append({"id": sample_id, "audio": clean_wav, "reference": ref_text})
 
         for split_name, snr_db in snr_map.items():
-            # Independent deterministic RNG per (split, sample)
             rng = np.random.default_rng(seed + idx * 10 + int(snr_db))
             noisy_wav = mix_at_snr(clean_wav, test_noise_pool, snr_db=snr_db, rng=rng)
             splits[split_name].append({"id": sample_id, "audio": noisy_wav, "reference": ref_text})
