@@ -1,0 +1,94 @@
+{
+  "arm1_zero_shot_raw": {
+    "clean": {
+      "wer": 15.99,
+      "cer": 7.75,
+      "sub_rate": 10.36,
+      "ins_rate": 3.88,
+      "del_rate": 1.75,
+      "substitutions": 686,
+      "insertions": 257,
+      "deletions": 116,
+      "num_utterances": 666
+    },
+    "noisy_10db": {
+      "wer": 31.49,
+      "cer": 18.18,
+      "sub_rate": 19.69,
+      "ins_rate": 9.15,
+      "del_rate": 2.66,
+      "substitutions": 1304,
+      "insertions": 606,
+      "deletions": 176,
+      "num_utterances": 666
+    },
+    "noisy_5db": {
+      "wer": 43.92,
+      "cer": 26.97,
+      "sub_rate": 26.86,
+      "ins_rate": 13.1,
+      "del_rate": 3.96,
+      "substitutions": 1779,
+      "insertions": 868,
+      "deletions": 262,
+      "num_utterances": 666
+    },
+    "noisy_0db": {
+      "wer": 70.21,
+      "cer": 43.87,
+      "sub_rate": 37.26,
+      "ins_rate": 27.13,
+      "del_rate": 5.83,
+      "substitutions": 2468,
+      "insertions": 1797,
+      "deletions": 386,
+      "num_utterances": 666
+    }
+  },
+  "arm2_zero_shot_dsp": {
+    "clean": {
+      "wer": 19.76,
+      "cer": 10.05,
+      "sub_rate": 11.37,
+      "ins_rate": 6.58,
+      "del_rate": 1.81,
+      "substitutions": 753,
+      "insertions": 436,
+      "deletions": 120,
+      "num_utterances": 666
+    },
+    "noisy_10db": {
+      "wer": 34.93,
+      "cer": 19.68,
+      "sub_rate": 22.63,
+      "ins_rate": 9.38,
+      "del_rate": 2.93,
+      "substitutions": 1499,
+      "insertions": 621,
+      "deletions": 194,
+      "num_utterances": 666
+    },
+    "noisy_5db": {
+      "wer": 54.79,
+      "cer": 33.58,
+      "sub_rate": 30.72,
+      "ins_rate": 19.67,
+      "del_rate": 4.39,
+      "substitutions": 2035,
+      "insertions": 1303,
+      "deletions": 291,
+      "num_utterances": 666
+    },
+    "noisy_0db": {
+      "wer": 73.78,
+      "cer": 50.49,
+      "sub_rate": 38.65,
+      "ins_rate": 26.59,
+      "del_rate": 8.54,
+      "substitutions": 2560,
+      "insertions": 1761,
+      "deletions": 566,
+      "num_utterances": 666
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "clean": {
+    "wer": 11.56,
+    "cer": 5.54,
+    "sub_rate": 7.59,
+    "ins_rate": 2.26,
+    "del_rate": 1.71,
+    "substitutions": 503,
+    "insertions": 150,
+    "deletions": 113,
+    "num_utterances": 666
+  },
+  "noisy_10db": {
+    "wer": 19.73,
+    "cer": 11.31,
+    "sub_rate": 13.98,
+    "ins_rate": 3.53,
+    "del_rate": 2.22,
+    "substitutions": 926,
+    "insertions": 234,
+    "deletions": 147,
+    "num_utterances": 666
+  },
+  "noisy_5db": {
+    "wer": 27.54,
+    "cer": 16.39,
+    "sub_rate": 19.13,
+    "ins_rate": 5.5,
+    "del_rate": 2.91,
+    "substitutions": 1267,
+    "insertions": 364,
+    "deletions": 193,
+    "num_utterances": 666
+  },
+  "noisy_0db": {
+    "wer": 42.89,
+    "cer": 27.83,
+    "sub_rate": 28.26,
+    "ins_rate": 10.72,
+    "del_rate": 3.91,
+    "substitutions": 1872,
+    "insertions": 710,
+    "deletions": 259,
+    "num_utterances": 666
+  }
+}
